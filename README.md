@@ -1,38 +1,45 @@
-# EmergeNYC Command Board
+# EmergeNYC Command Board 1.0.2
 
-Run a fireground from a folding command board in Brooklyn or Manhattan. Drag color-coded company magnets onto an assignment, keep multiple crews together, and record progress on the incident checklist. The folding side panel gives you space for scene notes, and the overhead lamp has a clickable switch.
+[Download the all-in-one Windows ZIP](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/download/v1.0.2/EmergeNYC-Command-Board-1.0.2-All-in-One.zip) · [Discord announcement](DISCORD.md)
 
-**[Download the Windows x64 beta](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/tag/v1.0.0-beta.1)** · Steam build **27719740** only
+Run a Brooklyn or Manhattan call from a folding command board. Drag numbered company magnets between assignments, track several companies on one task, mark milestones and share notes. The case includes a folding notes table and a working lamp.
 
-Unofficial, experimental mod. Earlier versions caused crashes. This candidate has passed automated checks and still needs live testing for AI reassignment, multiplayer sync, radio audio and Battalion Chief role changes. Try it in singleplayer first.
+**Experimental release for Steam build 27719740, Windows x64.** Back up your mods first. Earlier builds caused crashes. Automated multiplayer and updater tests passed. Live testing is still needed for this BepInEx package, non-host sync, AI staging, voice and F2 uniform recovery.
 
-## Install
+## Install once
 
-1. Close EmergeNYC. Download the **EmergeNYC-Command-Board-v1.0.0-beta.1.zip** release asset. GitHub's source archives contain documentation only.
-2. Extract the entire folder to a permanent writable location outside the game directory. Keep the bin folder alongside the scripts. No BepInEx installation is required.
-3. Right-click **Enable-AutoLoad.ps1** and choose **Run with PowerShell**. This creates or replaces the current user's **EmergeNYC Command Board Auto Loader** scheduled task. It starts immediately and at Windows sign-in.
-4. Launch through Steam. The background watcher checks the game build before loading the native DLL into EmergeNYC. If the game updates and the check fails, wait for a compatible release.
+1. Close EmergeNYC. If you used the old standalone board, run its Disable-AutoLoad.ps1 first to stop the old watcher. Keep your previous files as a backup.
+2. Extract the all-in-one ZIP. In Steam, use Manage → Browse local files for EmergeNYC.
+3. For a fresh installation, copy everything **inside** the Game folder beside EMERGENYC.exe. The ZIP includes BepInEx 6 IL2CPP be.794, its runtime and Unity base libraries.
+4. Already using that BepInEx version? Copy only Game/BepInEx/CommandBoard and Game/BepInEx/plugins/CommandBoardStartup.dll to their matching locations. Preserve other mods and loader settings. Check compatibility before changing any other loader.
+5. Launch normally through Steam. Allow extra time on first launch. No command prompt or separate watcher is needed.
 
-For a single session, skip automatic loading and run **Load-CommandBoard.ps1** at the main menu instead.
+Only the all-in-one ZIP is for manual installation. The two smaller board files are for automatic updates. GitHub source archives contain documentation only.
 
-## Working a call
+## Controls
 
-Near a chief vehicle, use **Left Ctrl > Grab Items > Grab Command Board** and deploy it from the action menu. Press **E** to work the board or leave it when you finish typing. Hold the middle mouse button to look around. Use **GRAB** to pack up.
+| Input | Action |
+| --- | --- |
+| Left Ctrl near a battalion or chief vehicle | Grab Items → Grab Command Board |
+| Left Ctrl while carrying | Deploy Command Board or return it near the vehicle |
+| E near the open case | Enter or leave the board outside text entry |
+| Left click and drag | Move a company magnet to a task or back to the bank |
+| Left click | Edit notes, check a milestone or toggle the lamp switch |
+| Hold middle mouse | Look around |
+| Numpad 1 / Numpad 2 | Tactical / dispatch push-to-talk with game voice enabled |
+| GRAB | Fold and carry the case |
+| Left Ctrl → Finish Command Board Editing | Hand off editing to another player |
 
-Import the call, select the building and floor, then drag a company to staging, fire attack, search, ventilation, exposures, FAST, water supply or command support. Move the magnet again to request a different assignment.
+## Work a call
 
-- **AI + Players** requests orders for eligible AI companies. A magnet shows your intended assignment. The game can decline an order. A blue question mark means pending, an amber exclamation mark means unconfirmed or declined, and P means planning only.
-- **Players Only** lets the chief coordinate human crews without issuing AI orders. Tags can stay on the board even when no AI has spawned.
-- **Numpad 1** is tactical radio and **Numpad 2** is dispatch. Game voice and mute settings still apply.
+Import the call and select a building and floor. Move companies to staging, interior attack, search, ventilation, exposures, FAST, water supply or command support. Move a tag again to request reassignment. A question mark means pending, an exclamation mark means declined or unconfirmed, and P means planning only. Check the crew status before assuming an order went through.
 
-## Multiplayer
+Any modded player, including the chief’s aide, can deploy and edit the board. Install the same version on each participating PC. One person edits at a time without a host approval prompt. The shared board can select a modded coordinator even when the host plays without the mod. Players without the mod cannot see the modded board.
 
-The host and participating players should all install the same version. One person edits at a time while others can follow the shared tags and notes. Editing passes automatically without a host approval prompt. The mod attempts to hide the stock board locally while playing Battalion Chief.
+Use Players Only for human crews. AI orders require an authorized chief and eligible units. The game host retains simulation authority. For crew dismount, movement to staging and command delegation, install the mod on the host too.
 
-## Remove or troubleshoot
+## Updates and removal
 
-Close the game and run **Disable-AutoLoad.ps1** with PowerShell before moving or deleting the folder. This removes the scheduled task. Restart the game to unload an active DLL.
+On launch, the plugin checks this repository for signed board updates matching GameAssembly. Slow downloads apply on the next launch. Offline play uses the installed compatible build. The updater does not replace BepInEx, the startup plugin or other mods. Set Automatic = false under Updates in BepInEx/config/local.emergenyc.commandboard.cfg to opt out.
 
-If something goes wrong, check bin/auto-loader.log and bin/board.log. When reporting a bug, include your Steam build, role, game mode and steps to reproduce. Remove personal information from log excerpts.
-
-Includes MinHook. See MinHook-LICENSE.txt in the download.
+To remove the board, close the game and move BepInEx/plugins/CommandBoardStartup.dll and BepInEx/CommandBoard outside the game. Keep that folder for saved notes. Leave shared BepInEx files in place. For troubleshooting check BepInEx/LogOutput.log and BepInEx/CommandBoard/board.log.
