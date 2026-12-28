@@ -1,6 +1,6 @@
 # EmergeNYC Command Board 1.0.2
 
-[Download the all-in-one Windows ZIP](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/download/v1.0.2/EmergeNYC-Command-Board-1.0.2-All-in-One.zip) · [Discord announcement](DISCORD.md)
+[Download the all-in-one Windows ZIP](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/download/v1.0.2/EmergeNYC-Command-Board-1.0.2-All-in-One.zip)
 
 Run a Brooklyn or Manhattan call from a folding command board. Drag numbered company magnets between assignments, track several companies on one task, mark milestones and share notes. The case includes a folding notes table and a working lamp.
 
