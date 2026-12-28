@@ -16,6 +16,18 @@ Run a Brooklyn or Manhattan call from a folding command board. Drag numbered com
 
 Only the all-in-one ZIP is for manual installation. The two smaller board files are for automatic updates. GitHub source archives contain documentation only.
 
+## Upgrading from the standalone beta
+
+Close the game before switching loaders. Run Disable-AutoLoad.ps1 from the old board folder, or disable and stop **EmergeNYC Command Board Auto Loader** in Windows Task Scheduler. Keep the old folder until you have tested the upgrade.
+
+To keep saved boards, copy the map-specific incident-*.txt, multiplayer-last-*.txt and multiplayer-previous-*.txt files from the old bin folder to BepInEx/CommandBoard. Back up any existing saves first. Leave the old DLLs and scripts in place in the old folder. All participating players should upgrade together because this release uses a new multiplayer board channel.
+
+## Verify the installation
+
+After starting through Steam, check BepInEx/LogOutput.log for **Requested Command Board 1.0.2** or a newer version. Check BepInEx/CommandBoard/board.log for **Hooks ready** and, after entering a playable map, **Planning runtime initialized**. If the startup log reports a build mismatch, wait for a compatible update. Leave the old loader disabled.
+
+The [release page](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/tag/v1.0.2) lists the SHA256 checksum for the all-in-one download.
+
 ## Controls
 
 | Input | Action |
