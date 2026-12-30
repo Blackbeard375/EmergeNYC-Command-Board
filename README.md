@@ -1,17 +1,23 @@
-# EmergeNYC Command Board 1.0.2
+# EmergeNYC Command Board 1.0.4
 
-[Download the all-in-one Windows ZIP](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/download/v1.0.2/EmergeNYC-Command-Board-1.0.2-All-in-One.zip)
+[Download the all-in-one Windows ZIP](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/download/v1.0.4/EmergeNYC-Command-Board-1.0.4-All-in-One.zip)
 
 Run a Brooklyn or Manhattan call from a folding command board. Drag numbered company magnets between assignments, track several companies on one task, mark milestones and share notes. The case includes a folding notes table and a working lamp.
 
-**Experimental release for Steam build 27719740, Windows x64.** Back up your mods first. Earlier builds caused crashes. Automated multiplayer and updater tests passed. Live testing is still needed for this BepInEx package, non-host sync, AI staging, voice and F2 uniform recovery.
+**Experimental release for Steam build 27776994, Windows x64.** Back up your mods first. Earlier builds caused crashes. Automated multiplayer and updater tests passed. Live testing is still needed for this BepInEx package, non-host sync, AI staging, voice and F2 uniform recovery.
+
+## Updating to 1.0.4
+
+This release updates the roll-call check for Steam build 27776994. With automatic updates enabled, BepInEx versions 1.0.2 and 1.0.3 download the signed board runtime at launch. If the download finishes in the background, restart once more. Check BepInEx/CommandBoard/board.txt for CommandBoard1|1.0.4. The startup plugin and Mods screen can still show their earlier version.
+
+For the latest Mods menu entry and startup plugin, follow step 4 below with the game closed. Apply menu changes and restart. Standalone beta users need a one-time manual upgrade.
 
 ## Install once
 
 1. Close EmergeNYC. If you used the old standalone board, run its Disable-AutoLoad.ps1 first to stop the old watcher. Keep your previous files as a backup.
 2. Extract the all-in-one ZIP. In Steam, use Manage → Browse local files for EmergeNYC.
 3. For a fresh installation, copy everything **inside** the Game folder beside EMERGENYC.exe. The ZIP includes BepInEx 6 IL2CPP be.794, its runtime and Unity base libraries.
-4. Already using that BepInEx version? Copy only Game/BepInEx/CommandBoard and Game/BepInEx/plugins/CommandBoardStartup.dll to their matching locations. Preserve other mods and loader settings. Check compatibility before changing any other loader.
+4. Already using that BepInEx version? Copy only Game/BepInEx/CommandBoard plus Game/BepInEx/plugins/CommandBoardStartup.dll and Game/Mods/local.emergenyc.commandboard to their matching locations. Preserve other mods and loader settings. Check compatibility before changing any other loader.
 5. Launch normally through Steam. Allow extra time on first launch. No command prompt or separate watcher is needed.
 
 Only the all-in-one ZIP is for manual installation. The two smaller board files are for automatic updates. GitHub source archives contain documentation only.
@@ -24,9 +30,9 @@ To keep saved boards, copy the map-specific incident-*.txt, multiplayer-last-*.t
 
 ## Verify the installation
 
-After starting through Steam, check BepInEx/LogOutput.log for **Requested Command Board 1.0.2** or a newer version. Check BepInEx/CommandBoard/board.log for **Hooks ready** and, after entering a playable map, **Planning runtime initialized**. If the startup log reports a build mismatch, wait for a compatible update. Leave the old loader disabled.
+After starting through Steam, check BepInEx/LogOutput.log for **Requested Command Board 1.0.4** or a newer version. Check BepInEx/CommandBoard/board.log for **Hooks ready** and, after entering a playable map, **Planning runtime initialized**. If the startup log reports a build mismatch, wait for a compatible update. Leave the old loader disabled.
 
-The [release page](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/tag/v1.0.2) lists the SHA256 checksum for the all-in-one download.
+The [release page](https://github.com/Blackbeard375/EmergeNYC-Command-Board/releases/tag/v1.0.4) lists the SHA256 checksum for the all-in-one download.
 
 ## Controls
 
@@ -54,4 +60,4 @@ Use Players Only for human crews. AI orders require an authorized chief and elig
 
 On launch, the plugin checks this repository for signed board updates matching GameAssembly. Slow downloads apply on the next launch. Offline play uses the installed compatible build. The updater does not replace BepInEx, the startup plugin or other mods. Set Automatic = false under Updates in BepInEx/config/local.emergenyc.commandboard.cfg to opt out.
 
-To remove the board, close the game and move BepInEx/plugins/CommandBoardStartup.dll and BepInEx/CommandBoard outside the game. Keep that folder for saved notes. Leave shared BepInEx files in place. For troubleshooting check BepInEx/LogOutput.log and BepInEx/CommandBoard/board.log.
+To remove the board, close the game and move BepInEx/plugins/CommandBoardStartup.dll and BepInEx/CommandBoard and Mods/local.emergenyc.commandboard outside the game. Keep that folder for saved notes. Leave shared BepInEx files in place. For troubleshooting check BepInEx/LogOutput.log and BepInEx/CommandBoard/board.log.
